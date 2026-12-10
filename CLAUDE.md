@@ -63,6 +63,8 @@ Editorial 与 Swiss 两个既有模式不受它约束，走 `references/style-sy
 
 美西转运**官网与教程 SEO 配图**（`meixipro.com` `/blog/*`, `/guides/*`, `/services/*`, `/destinations/*`）走第三份真源 `DESIGN-web.md` 与 SEO 实战专规 `references/web-seo-images.md`（「航单实证」Waybill Evidence v2 SEO-First：围绕 Google Organic SERP / Discover `≥1200px` / Image Pack / GEO / Core Web Vitals，严格对齐 `lib/image-ratios.ts` 的 `wide`/`standard`/`square`/`tall`/`og` 尺寸，内置 `W01`–`W06` 配方与 `scripts/build-web-seo-pack.mjs` 一键 WebP/OG/MDX 打包管线），`assets/template-web-card.html` 的任何改动都必须与它一致。
 
+品牌名口径（2026-12-08 起）：业务一主名「美西转运」，固定搭配「注册商标杨美西」，英文 MeixiPro；「美西转运」不是注册商标，不加 ®。集运 SaaS 产品名「萧船长集运系统」（JiyunX），不叫「杨美西系统」「美西转运系统」。美西转运的卡面不出现萧船长或 SaaS，SaaS 卡面不拿美西转运、杨美西当品牌。卡面、文件、提交信息里不写创始人真名和法律主体名。
+
 三套品牌卡系统共享品牌主色 `#0060C9`，版式与优化目标互不共用、不混排。
 出镜人与仓库照片只用真实素材，不用 AI 生成顶替。
 
