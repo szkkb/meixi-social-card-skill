@@ -36,6 +36,7 @@ import { chromium } from "playwright";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import fs from "node:fs";
+import { checkEvidence } from "./scripts/check-xhs-evidence.mjs";
 
 const MACOS_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 async function launchChromium(extraArgs = []) {
@@ -224,6 +225,11 @@ for (const s of sections) {
   }, report.length === 0);
   const fails = [];
   const warns = [];
+  if (meta.recipe.startsWith("EV-")) {
+    for (const msg of await s.evaluate(checkEvidence)) {
+      fails.push({rule: "R21", msg, fix: "复核原片、圈选坐标及 180px 缩图，手动检查数字、小数点和单位"});
+    }
+  }
 
   // R1 overflow
   const overflow = meta.scrollH - meta.clientH;
@@ -808,7 +814,7 @@ for (const s of sections) {
           fix: `在封面 <section> 添加互补的 data-feed-title="..."（封面抛冲突/反差，标题补搜索词/具体利益）`,
         });
       }
-    } else {
+    } else if (ctr.hookParts.trim()) {
       const norm = s => s.replace(/[^\u4e00-\u9fffA-Za-z0-9]/g, "").toLowerCase();
       const a = norm(ctr.hookParts);
       const b = norm(meta.feedTitle);
@@ -1392,6 +1398,7 @@ for (const { meta, fails, warns } of report) {
 
 lines.push("");
 lines.push(`Legend: R1 overflow · R2 footer collision · R3 swiss bold display · R4 min font · R5 4-band density · R6 h-xl cap · R7 figure margin drift · R8 visual bounds · R9 title gap · R10 花体字作用域/族名 · R11 花体字防伪粗体糊字 · R12 小红书封箱守卫 · R13 封面右上角UI禁区 · R14 封面反剧透/反硬广/过载 · R15 封面与外显标题双轨校验 · R16 官网尺寸/Discover/字号/防糊 · R17 官网SEO元数据 · R18 官网实拍占比与禁令 · R19 官网反文字墙与口径 · R20 官网截图与隐私脱敏`);
+if (posterEntries.some(r => r.meta.recipe?.startsWith("EV-"))) lines.push("R21 实拍证据尺寸与遮挡。数字、原片和单位仍需目测，纯图无标题重合率。");
 lines.push(`Exit code 1 only on FAIL. Warnings are advisory.`);
 
 console.log(lines.join("\n"));

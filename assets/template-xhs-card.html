@@ -812,6 +812,12 @@ body {
 }
 .airmail.top { top: 0; bottom: auto; }
 </style>
+<!-- Optional 静态仓库日常. scripts/xhs-evidence.mjs reuses this block offline. -->
+<style id="warehouse-daily">
+.card[data-recipe="EV-daily"] .shot { width:100%; height:100%; object-fit:cover }
+.card[data-recipe="EV-daily"] .ev-hook { position:absolute; font-size:62px; color:#11141c; -webkit-text-stroke:0 }
+.card[data-recipe="EV-daily"] .ev-hook span { background:#fffaf1; padding:9px 22px; border-left:9px solid #0060c9 }
+</style>
 </head>
 <body>
 <!-- 模切白边滤镜（供可选出镜人 person.png 使用，由 scripts/lift-subject.swift 一键抠图） -->

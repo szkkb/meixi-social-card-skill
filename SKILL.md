@@ -1,6 +1,6 @@
 ---
 name: meixi-social-card-skill
-description: "Generate Guizang-style social card image sets, high-CTR Xiaohongshu photo and independent video covers, MeixiPro official website SEO blog/guide/OpenGraph images (Waybill Evidence W01-W06 with WebP/CWV/alt/MDX/JSON-LD pack), WeChat official account image messages (Greenbook / 小绿书 / 贴图号), WeChat 21:9 + 1:1 cover pairs, and Live Photo motion cards from articles, scripts, screenshots, product notes, subtitles, photos, or user-supplied videos. Use when the user asks for 官网配图, 网站配图, 官网SEO配图, 博客配图, 文章配图, 教程配图, OG图, OpenGraph, meixipro.com, Google Discover, website SEO images, 小红书图文, 小红书封面, 小红书视频封面, Rednote/Xiaohongshu images, social cards, carousel images, 3:4 covers, Live Photo, 实况照片, 单视频实况拼图, 二宫格实况拼图, 三连实况拼图, 四宫格实况拼图, 微信公众号封面, WeChat 21:9 + 1:1 covers, Swiss Style, 公众号图片消息, 小绿书, 贴图号, WeChat image messages, or magazine-style social images."
+description: "Generate Guizang-style social card image sets, high-CTR Xiaohongshu photo and independent video covers, MeixiPro official website SEO blog/guide/OpenGraph images (Waybill Evidence W01-W06 with WebP/CWV/alt/MDX/JSON-LD pack), WeChat official account image messages (Greenbook / 小绿书 / 贴图号), WeChat 21:9 + 1:1 cover pairs, and Live Photo motion cards from articles, scripts, screenshots, product notes, subtitles, photos, or user-supplied videos. Use when the user asks for 美国集运图文, 仓库实拍, 证物版, 小红书爆款模板, 官网配图, 网站配图, 官网SEO配图, 博客配图, 文章配图, 教程配图, OG图, OpenGraph, meixipro.com, Google Discover, website SEO images, 小红书图文, 小红书封面, 小红书视频封面, Rednote/Xiaohongshu images, social cards, carousel images, 3:4 covers, Live Photo, 实况照片, 单视频实况拼图, 二宫格实况拼图, 三连实况拼图, 四宫格实况拼图, 微信公众号封面, WeChat 21:9 + 1:1 covers, Swiss Style, 公众号图片消息, 小绿书, 贴图号, WeChat image messages, or magazine-style social images."
 ---
 
 # Guizang Social Card Skill
@@ -12,6 +12,14 @@ This skill is self-contained. It borrows visual principles from the Guizang PPT 
 Generated work must live in a task folder, not in the skill root. Default to `local-tests/<slug>/` inside this repository, or use the explicit output folder requested by the user. Do not create root-level task folders such as `social-card-*`, `livephoto-*`, `wechat-*`, `output/`, or loose rendered assets next to `SKILL.md`.
 
 ## What To Produce
+
+**美国集运小红书静态图文、仓库实拍、证物版和爆款测试**先看 [仓库实拍模板](references/xhs-evidence.md)。美西自有号现阶段希望提升账号权重，争取推荐继续扩大。每篇按作者意图或选题定一个主目标。扩大曝光看自然曝光及后续增量，搜索获客看可归因的搜索私信，增粉看新增关注。意图不明时默认扩大曝光。目标只记在后台，写稿和复盘沿用。
+
+作者与 Agent 共同把关真实性、读者理解和隐私。选题、叙事、情绪、镜头、标题和构图围绕该篇目标选择。历史调研没出现过的创意也能试。商家可以讲经历、观点或感受。允许使用授权的同类实物和动作补拍。只在确实指认原物或记录时核实对应关系。不要因缺同票照片、证据数量、固定关键词或实验字段停工。具体误导就地修正。
+
+模板可选 D 寄件决策、E 亲历、C 现场一问、B 两种装法、daily 仓库日常、rate 计重单价或 A 试算与实付。美西自有号默认不公开价格，收到截图不代表可以公开。需要公开时先确认本稿授权。用 `scripts/xhs-evidence.mjs` 和 `assets/template-xhs-evidence.html` 时按专页验收，跳过下文通用封面 CTR 优先、固定字量、强制多封、内页数量及先展示后验图规则。其他平台、视频与封箱 v3 保留原路径。
+
+本机 Orca 中文图文先读工作台 `规则/去AI味.md` 和 `规则/手机出片.md`，美国集运另读 `规则/美国集运图文.md`。新建任务、排版、逐句审查、实跑验稿、图文预览及登记都留在工作台。只展示通过的同一版。作者给后台截图时先报本篇主指标，按图文编号记录快照及趋势，不能推断隐藏分发层级。
 
 Use this skill for:
 
@@ -132,7 +140,7 @@ If the content involves current product releases, policies, prices, claims, or n
 
 Turn the source into a page plan before designing.
 
-For Rednote (图文笔记 & 视频独立封面):
+For Rednote discovery covers and video covers (for the US consolidation search experiment use `references/xhs-evidence.md` instead):
 
 - Read `references/xhs-cover-ctr.md` first.
 - **Page 1 / Video Cover = CTR only**: Write a `6–10` Chinese-character visual hook with a `2–4` character punch highlight + a complementary **外显笔记标题 (`data-feed-title`, `<35%` overlap)**. Keep a curiosity gap — do NOT print the 3-step answer on the cover; move the full answer to Page 2.
@@ -332,6 +340,8 @@ If the user picks "不标注" — proceed silently. The provenance still lives i
 If an image is only one element among many in a composite (e.g. one of nine photos in a matrix), the user may reasonably skip attribution. Do not force a credit label that breaks the layout.
 
 ### 7. Deliver
+
+For the static evidence series run the checks in `references/xhs-evidence.md` before showing a preview. In an Orca workbench session follow its local manuscript and visual registration gates for all Chinese post drafts. The following optional validator timing applies to other workflows.
 
 **Show user first, validate on request.** Auto-running the validator after every render takes too long and delays the user from seeing results. Default flow:
 

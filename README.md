@@ -1,5 +1,7 @@
 # Guizang Social Card Skill · 小红书图文 / 公众号封面对
 
+美西自有号的 [美国集运实拍图文](references/xhs-evidence.md) 每篇定一个主目标，扩大曝光、搜索获客或增粉。授权配图可用同类实物或补拍，事实和误导风险由作者与编辑判断。实验建议不阻断制作。默认不公开价格。
+
 ![GitHub stars](https://img.shields.io/github/stars/szkkb/meixi-social-card-skill?style=flat-square)
 ![License](https://img.shields.io/github/license/szkkb/meixi-social-card-skill?style=flat-square)
 ![Skill](https://img.shields.io/badge/Skill-Agent-111111?style=flat-square)

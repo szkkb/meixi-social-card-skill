@@ -22,6 +22,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
+import { searchPreview } from "./search-preview.mjs";
+import { pathToFileURL } from "node:url";
 
 const MACOS_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
@@ -71,7 +73,7 @@ function normChars(s) {
 function calcOverlap(coverText, feedTitle) {
   const a = [...new Set(normChars(coverText))];
   const bSet = new Set(normChars(feedTitle));
-  if (!a.length || !bSet.size) return 0;
+  if (!a.length || !bSet.size) return null;
   let hits = 0;
   for (const ch of a) if (bSet.has(ch)) hits += 1;
   return Math.round((hits / a.length) * 100);
@@ -87,7 +89,7 @@ while ((m = sectionRegex.exec(htmlNoComments)) !== null) {
   const inner = m[2];
   const getAttr = (name) => {
     const r = new RegExp(`\\b${name}\\s*=\\s*"([^"]*)"`, "i").exec(attrs);
-    return r ? r[1] : "";
+    return r ? r[1].replaceAll("&quot;",'"').replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&amp;","&") : "";
   };
   const id = getAttr("id");
   const cls = getAttr("class");
@@ -109,11 +111,19 @@ while ((m = sectionRegex.exec(htmlNoComments)) !== null) {
 }
 
 const covers = parsedSections.filter((s) => s.isCover);
+const pageCount = parsedSections.length - covers.length + 1;
+const searchMode = fs.existsSync(path.join(taskDir, "search.json"));
+const exact = searchMode || covers.some(c => c.recipe.startsWith("EV-"));
+if (exact && (!covers.length || new Set(covers.map(c=>c.id)).size !== covers.length)) throw Error("候选封面须有唯一 ID");
 const pngFiles = fs.existsSync(outputDir)
   ? fs.readdirSync(outputDir).filter((f) => /\.png$/i.test(f) && !f.startsWith("feed-preview")).sort()
   : [];
 
 function findPngForCover(cover, idx) {
+  if (exact) {
+    if (!cover.id || !pngFiles.includes(cover.id + ".png")) throw Error("缺同名原图 " + cover.id);
+    return "output/" + cover.id + ".png";
+  }
   if (!pngFiles.length) return null;
   const idLow = (cover.id || "").toLowerCase();
   const recLow = (cover.recipe || "").toLowerCase();
@@ -214,7 +224,7 @@ function renderCandidateCard(item, idx, isPk = false) {
   const overlapClass = item.overlapPct === null ? "warn" : item.overlapPct >= 50 ? "bad" : item.overlapPct >= 35 ? "warn" : "ok";
   const overlapLabel =
     item.overlapPct === null
-      ? "缺外显标题"
+      ? (item.feedTitle && !item.headline ? "无字 · 重合率不适用" : "缺外显标题")
       : `封面/标题重合 ${item.overlapPct}%`;
 
   const imgHtml = item.imgRel
@@ -223,7 +233,7 @@ function renderCandidateCard(item, idx, isPk = false) {
 
   const badgeHtml = `
     <span class="xhs-badge video" title="视频播放标"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19" fill="#fff"/></svg></span>
-    <span class="xhs-badge photo" title="多图角标">1/6</span>`;
+    ${pageCount > 1 ? `<span class="xhs-badge photo" title="多图角标">1/${pageCount}</span>` : ""}`;
 
   const overlayHtml = `
     <div class="safe-overlay">
@@ -686,7 +696,7 @@ const outHtml = `<!doctype html>
 <body class="safe-pk">
   <header>
     <div>
-      <h1>小红书 180px 真双列信息流验图台 · ${escHtml(path.basename(taskDir))}</h1>
+      <h1>小红书 180px 双列验图台 · 邻卡和互动均为模拟 · ${escHtml(path.basename(taskDir))}</h1>
       <p class="sub">共载入 ${coverItems.length} 套候选封面 · 左侧严格按 iPhone 双列 180px 纯净真机观感混排邻卡，右侧叠加安全区透视与封面/外显标题双轨校验</p>
     </div>
     <div class="toolbar">
@@ -777,7 +787,7 @@ const outHtml = `<!doctype html>
 `;
 
 const outHtmlPath = path.join(taskDir, outName);
-fs.writeFileSync(outHtmlPath, outHtml, "utf8");
+fs.writeFileSync(outHtmlPath, searchMode ? searchPreview(taskDir, coverItems, pageCount, escHtml) : outHtml, "utf8");
 console.log(`Generated feed preview: ${outHtmlPath} (${coverItems.length} covers)`);
 
 if (doScreenshot) {
@@ -788,9 +798,10 @@ if (doScreenshot) {
   } catch {
     browser = await chromium.launch({ executablePath: MACOS_CHROME });
   }
-  const ctx = await browser.newContext({ viewport: { width: 1520, height: 1120 }, deviceScaleFactor: 2 });
+  const ctx = await browser.newContext({ viewport: searchMode ? {width: 680*coverItems.length, height: 900} : { width: 1520, height: 1120 }, deviceScaleFactor: 2 });
   const page = await ctx.newPage();
-  await page.goto("file://" + outHtmlPath, { waitUntil: "networkidle" });
+  await page.goto(pathToFileURL(outHtmlPath).href, { waitUntil: "networkidle" });
+  if (exact) await page.evaluate(() => Promise.all([...document.images].map(i => i.decode())));
   await page.waitForTimeout(400);
   const shotPath = path.join(outputDir, "feed-preview-180px.png");
   await page.screenshot({ path: shotPath, fullPage: true });

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN" data-brand="meixipro" data-system="xhs-evidence">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:">
+<title><!-- TITLE --></title>
+<style>
+/* C04 的局部指认与 C02 的双实拍共用一套照片坐标。尺寸按 1080 × 1440 计算。 */
+* { box-sizing:border-box; margin:0 }
+body { background:#e5e4e0; color:#11141c; font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-synthesis:none }
+main { display:grid; gap:36px; justify-content:center; padding:36px 0 }
+.card { position:relative; width:1080px; height:1440px; overflow:hidden; background:#fffaf1; isolation:isolate }
+.shot { display:block; width:100%; height:100%; object-fit:cover }
+.ev-hook,.ev-read,.ev-note { position:absolute; width:max-content; white-space:pre; line-height:1.08 }
+.ev-hook { font-size:98px; font-weight:900; letter-spacing:-.035em; -webkit-text-stroke:2px }
+.ev-hook.on-box { font-size:122px; letter-spacing:-.04em; -webkit-text-stroke:3px }
+.ev-hook span,.ev-note span { display:table; padding:.03em .18em .095em .15em; background:#ffe14d; margin-bottom:5px }
+.ev-hook.on-box span:last-child { margin-bottom:0 }
+.ev-focus { position:absolute; border-radius:50%; border:10px solid #ed322e; box-shadow:0 0 0 5px white,inset 0 0 0 5px white }
+.ev-read { display:flex; align-items:baseline; gap:.085em; padding:.035em .14em .07em; color:white; background:#11141c;
+  line-height:1; font:900 122px/1 "Noto Sans SC","Arial Black","PingFang SC",sans-serif; letter-spacing:-.045em; font-variant-numeric:tabular-nums }
+.ev-read small { font-family:"Noto Sans SC","PingFang SC",sans-serif; font-size:.58em; letter-spacing:0; font-weight:800 }
+.ev-zoom { position:absolute; background-repeat:no-repeat; outline:6px solid white; border-radius:14px }
+.ev-zoom::before { content:""; position:absolute; top:-16px; left:calc(50% - 14px); border:14px solid transparent; border-top:0; border-bottom:16px solid white }
+.ev-note { font-size:66px; font-weight:800; letter-spacing:-.02em }
+.ev-note span { background:#fffaf1 }
+.ev-note span:first-child { background:#ffe14d }
+.ev-split { display:grid; grid-template-columns:1fr 1fr; gap:6px; height:100%; background:white }
+.ev-split figure { position:relative; width:537px; height:1440px; overflow:hidden }
+.ev-pair .ev-read { font-size:104px }
+.ev-pair .ev-hook { font-size:88px }
+.ev-detail,.ev-record { display:flex; flex-direction:column; background:#11141c; color:#fffaf1 }
+.ev-detail .shot,.ev-record .shot { height:auto; flex:none }
+.ev-caption { margin-block:auto; padding:32px 62px }
+.ev-caption h2 { font-size:78px; font-weight:900; letter-spacing:-.035em; line-height:1.24 }
+.ev-caption p { margin-top:24px; font-size:51px; font-weight:500; line-height:1.44 }
+.ev-caption em { color:#ffe14d; font-style:normal }
+.ev-record { background:#fffaf1; color:#11141c }
+.ev-record .ev-caption em { color:#0060c9 }
+.ev-record .record { object-fit:contain; width:100%; height:auto }
+.ev-record .ev-caption { padding:24px 52px 26px }
+.ev-record .ev-caption p { margin-top:12px; font-size:46px }
+.card[data-recipe="EV-D"] .ev-hook { font-size:129px; line-height:1.1; letter-spacing:-.048em; -webkit-text-stroke:3px }
+.card[data-recipe="EV-D"] .ev-hook span { margin:0 auto 5px; padding:.015em .17em .1em }
+.ev-questions { display:flex; flex-direction:column; padding:92px 74px 62px; color:#101927; background:#fffdf7 }
+.ev-questions h2 { width:fit-content; max-width:100%; font-size:88px; line-height:1.32; font-weight:900; letter-spacing:-.045em;
+  background:linear-gradient(transparent 62%,#ffe14d 62%,#ffe14d 93%,transparent 93%); margin-bottom:65px }
+.ev-questions ol { display:grid; flex:1; grid-auto-rows:1fr; list-style:none; padding:0 }
+.ev-questions li { display:grid; grid-template-columns:128px minmax(0,1fr); border-top:3px solid #101927; padding:48px 0 38px }
+.ev-questions b { font:800 78px/.98 "Helvetica Neue",sans-serif; color:#005bbb; letter-spacing:-.06em }
+.ev-questions h3 { font-size:54px; font-weight:800; line-height:1.32 }
+.ev-questions p { font-size:52px; line-height:1.48; margin-top:16px; text-wrap:pretty }
+</style>
+</head>
+<body>
+<!-- RECIPE_GUIDE -->
+<style>
+body{background:#f2f0eb}
+.guide{max-width:1110px;margin:0 auto;padding:5vh 4vw;color:#11141c;letter-spacing:-.02em}
+.guide header{border-top:6px solid #11141c;display:flex;justify-content:space-between;align-items:center;padding-top:14px;font-size:14px;font-weight:650}
+.guide h1{font-size:clamp(32px,4.6vw,62px);line-height:1.18;margin:32px 0 14px;letter-spacing:-.045em}
+.guide p{line-height:1.65;font-size:16px;color:#494d53}
+.guide nav{display:flex;gap:8px;flex-wrap:wrap;margin:29px 0 24px}
+.guide label{display:block;cursor:pointer;font-size:16px;line-height:46px;padding:0 22px;font-weight:600;border:1px solid #96999e}
+.guide input{position:absolute;opacity:0}
+.guide:has(input:focus-visible) nav{outline:2px solid #0060c9;outline-offset:4px}
+.guide article{display:none}
+#ts:checked~nav label[for=ts],#tr:checked~nav label[for=tr],#te:checked~nav label[for=te],#ta:checked~nav label[for=ta],#tb:checked~nav label[for=tb],#tc:checked~nav label[for=tc],#td:checked~nav label[for=td]{background:#11141c;color:white;border-color:#11141c}
+#ts:checked~.ts,#tr:checked~.tr,#te:checked~.te,#ta:checked~.ta,#tb:checked~.tb,#tc:checked~.tc,#td:checked~.td{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;background:white;padding:30px;align-items:center}
+.guide h2{font-size:26px;margin:0 0 12px}
+.guide h3{margin:19px 0 5px;font-size:14px;color:#0060c9}
+.guide code{display:inline-block;font-size:13px;margin-top:18px;padding:12px;background:#f3f5f8}
+.guide .pair{display:flex;gap:10px}
+.guide figure{display:flex;flex:1;flex-direction:column;gap:3px;aspect-ratio:3/4;min-width:0;line-height:1.5;text-align:center;position:relative}
+.guide figure>b,.guide figure>span{flex:1;background:#e7ded1;display:grid;place-items:center;font-size:clamp(12px,1.2vw,16px);padding:8px}
+.guide .tb figure:first-child{flex-direction:row}.guide .tb figure:first-child b{writing-mode:vertical-rl;letter-spacing:.09em}
+.guide figure>span{flex:.6;background:#deebfa;color:#074a9a}
+.guide figure>strong{position:absolute;bottom:15%;left:10%;font-size:clamp(13px,1.4vw,20px);padding:4px 8px;background:#ffe14d}
+.guide figure>i{position:absolute;left:50%;top:20%;transform:translateX(-50%);font:600 13px/1.5 system-ui;border:3px solid #e53935;border-radius:100%;padding:4px 14px;white-space:nowrap}
+.te ol{margin:0;padding:6% 9%;text-align:left;background:#fffaf1;list-style:none;display:grid;flex:1;align-content:space-evenly;font-size:clamp(12px,1.25vw,17px)}.te li{border-top:1px solid #171717;padding:11px 0}.te li b{color:#005bbb}.te strong{left:6%!important;bottom:62%!important}.guide footer{font-size:14px;border-top:1px solid #bac0c7;padding-top:14px;margin-top:22px;line-height:1.8}
+@media(max-width:760px){.guide article{grid-template-columns:1fr!important;padding:16px!important;gap:20px!important}.guide .pair{max-width:440px}.guide label{font-size:14px;line-height:38px;padding:0 10px}.guide header{font-size:12px}}
+</style>
+<div class="guide">
+<header><span>美西转运　/　小红书实拍模板</span><span>3 : 4　 ·　1080 × 1440</span></header>
+<h1>这篇图文想达到什么目标？</h1>
+<p>扩大曝光看自然曝光和后续增量，搜索获客看来自搜索的私信，增粉看新增关注。按本篇目标选表达方式，下面的模板只供参考。默认不公开价格。</p>
+<input type="radio" name="pick" id="te" checked><input type="radio" name="pick" id="ts"><input type="radio" name="pick" id="tr"><input type="radio" name="pick" id="tc"><input type="radio" name="pick" id="tb"><input type="radio" name="pick" id="td"><input type="radio" name="pick" id="ta">
+<nav><label for="te">D　 寄件决策</label><label for="ts">E　 亲历</label><label for="tc">C　 现场一问</label><label for="tb">B　 两种装法</label><label for="td">仓库日常</label><label for="ta">A　 试算或实付</label><label for="tr">rate　 授权单价</label></nav>
+<article class="te"><div class="pair"><figure><b>包裹或操作实拍</b><strong>寄件人担心的事</strong></figure><figure><ol><li><b>01　到仓时</b><br>怎么核对签收</li><li><b>02　合箱前</b><br>怎么核对件数</li><li><b>03　收货后</b><br>缺件怎么联系</li></ol></figure></div><div><h2>先选读者要做的决定</h2><p>面向第一次寄、准备换集运的人。标题放主词和选择难题，首图只问一件具体的事。第二页列出可以直接发给客服的问法，正文用一个例子教人分辨回复。</p><h3>照片可以后补</h3><p>先看搜索联想和真实提问。写下受众、选择理由与要补的镜头，就能检查选题。寄件风险用假设表达，不能把配图写成出险记录。</p><code>./出片 图文新建 新编号 D<br>./出片 图文选题 新编号</code></div></article>
+<article class="ts"><div class="pair"><figure><b>动作或同类实物特写</b><strong>事件的转折</strong></figure><figure><b>后续动作</b><span>需要时再展示原件</span></figure></div><div><h2>讲自己的经历</h2><p>从作者亲述或记录核对事实。封面可无字，选最能传达处境的真实镜头，另一箱的特写也能用。</p><h3>先看缩图</h3><p>画面与文字是否让人误认当事原箱？只有指认原物时才要求对应的照片。可以只用一张配图。</p><code>./出片 图文新建 新编号 E</code></div></article>
+<article class="tr"><div class="pair"><figure><b>适用重量与线路</b><strong>金额和计费单位</strong></figure><figure><b>适用条件</b><span>核实后的限制</span></figure></div><div><h2>让人一眼看清怎么算</h2><p>本稿获准公开后，按实际线路和条件展示核实过的计重单价。可以用场景配图。</p><h3>核对每处金额</h3><p>计费单位要紧跟金额，缩图也看得清。不要让读者把单价看成整票总价。</p><code>./出片 图文新建 新编号 rate</code></div></article>
+<article class="tc"><div class="pair"><figure><b>单件或单箱实拍</b><i>可核实的数</i><strong>一个问题</strong></figure><figure><b>动作近景</b><span>实拍能证实的结果</span></figure></div><div><h2>用一次现场操作回答问题</h2><p>先确认受众，再决定要拍的物品、动作和读数。照片只证明拍摄时发生的事。</p><h3>取材参考</h3><p>读数和单位要与原片一致。讲经历可选 E，无需秤照。</p><code>./出片 图文新建 新编号 C</code></div></article>
+<article class="tb"><div class="pair"><figure><b>装法一 · 实拍与读数</b><b>装法二 · 实拍与读数</b></figure><figure><b>同批货物</b><span>两种装法的尺寸</span></figure></div><div><h2>同一批货，两种装法</h2><p>两侧可展示包装差异，有读数再核单位。默认只对比实物和尺寸。</p><h3>取材参考</h3><p>同货同条件、前后尺寸和测量依据。仅展示一个实测结果时，选 C。</p><code>./出片 图文新建 新编号 B</code></div></article>
+<article class="ta"><div class="pair"><figure><b>整箱上秤原片</b><i>原始读数</i></figure><figure><b>秤面近景</b><span>线路与适用范围</span><span>原始费用明细</span></figure></div><div><h2>仅限作者明确授权公开报价的稿件</h2><p>提供过算价截图不表示授权公开。核实同票线路、条件与试算或实付性质。</p><h3>取材参考</h3><p>有公开许可后按需要展示明细。单纯配图不必是同一票。</p><code>./出片 图文新建 新编号 A</code></div></article>
+<article class="td"><div class="pair"><figure><b>单张原片</b></figure><figure><b>可选局部近景</b></figure></div><div><h2>一个动作就能讲完</h2><p>保留仓库原貌。可用无字首图，标题放在图外。动作讲清楚就可以停在第一页。</p><h3>取材参考</h3><p>记录动作、阶段和可用裁切范围。去除面单、无关人脸和其他业务信息。</p><code>./出片 图文新建 新编号 daily</code></div></article>
+<footer>本机 Orca 用法　·　选好方案后，由当前 Agent 按工作台规则换图、验稿、制图和登记。<br>发布后先看本篇主指标，未显示的数据留空。平台未显示层级时保留判断。</footer>
+</div>
+<!-- /RECIPE_GUIDE -->
+<main><!-- POSTERS_HERE --></main>
+</body>
+</html>

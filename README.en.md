@@ -1,5 +1,7 @@
 # Guizang Social Card Skill · Xiaohongshu Carousels / WeChat Cover Pairs
 
+[US consolidation photo posts](references/xhs-evidence.md) use one goal per post. Choose reach, inquiries from search or follower growth. Editors can use illustrative shots and judge whether the post implies a specific record or item. Experiment notes are optional. Public pricing requires permission for that draft.
+
 ![GitHub stars](https://img.shields.io/github/stars/szkkb/meixi-social-card-skill?style=flat-square)
 ![License](https://img.shields.io/github/license/szkkb/meixi-social-card-skill?style=flat-square)
 ![Skill](https://img.shields.io/badge/Skill-Agent-111111?style=flat-square)

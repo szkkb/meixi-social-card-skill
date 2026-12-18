@@ -2,7 +2,7 @@ interface:
   display_name: "Guizang Social Card Skill"
   short_description: "Create social cards, Live Photos, and covers."
   brand_color: "#002FA7"
-  default_prompt: "Use $guizang-social-card-skill to turn this article or video material into a 3:4 social card set, Live Photo card, and paired WeChat cover."
+  default_prompt: "Use $meixi-social-card-skill for social card sets, Live Photos and paired WeChat covers. For 美国集运 warehouse photos, choose one goal per post (reach, inquiries from search or follower growth). Use illustrative shots where appropriate. Keep prices private by default."
 
 policy:
   allow_implicit_invocation: true
